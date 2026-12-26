@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Что делать на Бали</title>
+<meta name="claude:search" content="Подборщик занятий на Бали: тысяча мест, событий и поездок, отсортированных по классности от 10 вниз. Человек меняет фразу «если я в Чангу, вдвоём, сегодня на закате» или нажимает время под рисунком с вулканом, храмом и солнцем, и список перестраивается. Есть категории, поиск, случайный выбор и свой список. Путеводитель, каталог, афиша, рейтинг мест.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071c24);--ink:light-dark(#0b2a33,#eaf3f3);--dim:light-dark(#4d646b,#a5babf);--line:light-dark(#d2dee0,#1f3f49);--hot:light-dark(#d23a12,#ff8c62);--bar:light-dark(#0b2a33,#1a4754);--g:max(4vw,16px);--x:calc(max(0px,(100vw - 1240px)/2) + var(--g))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Sofia Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd{margin:0}button,select,input{font:inherit;color:inherit}button,summary,select{cursor:pointer}a{color:inherit}
+h2,h3.xl,.num,.ask{font-family:"Sofia Sans Extra Condensed","Arial Narrow",system-ui,sans-serif;font-weight:800}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@property --s1{syntax:'<color>';inherits:true;initial-value:#07162a}
+@property --s2{syntax:'<color>';inherits:true;initial-value:#0f2c47}
+@property --s3{syntax:'<color>';inherits:true;initial-value:#24506a}
+@property --sun{syntax:'<color>';inherits:true;initial-value:#fdf6e3}
+@property --m1{syntax:'<color>';inherits:true;initial-value:#143450}
+@property --m1b{syntax:'<color>';inherits:true;initial-value:#0f2a43}
+@property --m2{syntax:'<color>';inherits:true;initial-value:#0d263c}
+@property --m3{syntax:'<color>';inherits:true;initial-value:#04101d}
+@property --w1{syntax:'<color>';inherits:true;initial-value:#123a53}
+@property --w2{syntax:'<color>';inherits:true;initial-value:#08202f}
+@property --sail{syntax:'<color>';inherits:true;initial-value:#46697e}
+.scene{--on:#fff;--i:5;--y:.64;color:#fff;background:var(--w2);transition:--s1 .8s,--s2 .8s,--s3 .8s,--sun .8s,--m1 .8s,--m1b .8s,--m2 .8s,--m3 .8s,--w1 .8s,--w2 .8s,--sail .8s}
+.scene[data-t=dawn]{--s1:#274670;--s2:#8d93a8;--s3:#f8c79c;--sun:#fff1d6;--m1:#4d6284;--m1b:#415574;--m2:#344a69;--m3:#14263c;--w1:#4a6180;--w2:#1d3552;--sail:#e79a72;--i:0;--y:.1}
+.scene[data-t=am]{--s1:#58b6d6;--s2:#a5dbe6;--s3:#e9f6ee;--sun:#fffbe0;--m1:#6fa3b3;--m1b:#5d93a5;--m2:#3c8276;--m3:#0f3f42;--w1:#167f8c;--w2:#08505d;--sail:#ff7a4a;--on:#06303a;--i:1;--y:.46}
+.scene[data-t=noon]{--s1:#2b9fd0;--s2:#78cbe3;--s3:#d6f2f0;--sun:#fff;--m1:#5f9fb4;--m1b:#4c8ca3;--m2:#2f7d63;--m3:#0a3b3c;--w1:#087f89;--w2:#065765;--sail:#ff6a3a;--on:#042a35;--i:2;--y:.58}
+.scene[data-t=set]{--s1:#4a2a45;--s2:#d2523a;--s3:#ffc670;--sun:#fff3cf;--m1:#8c3f45;--m1b:#74343f;--m2:#582a3a;--m3:#25121f;--w1:#a94736;--w2:#4a2132;--sail:#2f1424;--i:3;--y:.22}
+.scene[data-t=eve]{--s1:#0e2240;--s2:#3b5480;--s3:#dd9871;--sun:#fbf3df;--m1:#2c4468;--m1b:#243a5b;--m2:#1a2f4d;--m3:#091628;--w1:#2a4568;--w2:#10243f;--sail:#cf8d74;--i:4;--y:.63}
+.sky{position:relative;height:clamp(150px,22vw,300px);background:linear-gradient(var(--s1),var(--s2) 58%,var(--s3));overflow:clip}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.sky p{position:absolute;left:var(--x);right:var(--g);top:12px;color:var(--on);font-weight:500;font-size:16px}
+.stars,.lamps{opacity:0;transition:opacity .8s}[data-t=night] :is(.stars,.lamps),[data-t=eve] .lamps{opacity:1}[data-t=eve] .stars{opacity:.45}
+.sun{position:absolute;left:calc(8px + (var(--i) + .5)/6*(100% - 16px));bottom:calc(var(--y)*100%);width:clamp(52px,7vw,96px);aspect-ratio:1;translate:-50% 50%;border-radius:50%;background:var(--sun);box-shadow:0 0 0 12px color-mix(in srgb,var(--sun) 16%,transparent),0 0 90px 34px color-mix(in srgb,var(--sun) 38%,transparent);transition:left .8s,bottom .8s}
+.sea{position:relative;overflow:clip;background:linear-gradient(var(--w1),var(--w2) 70%);padding:20px 0 16px}
+.glit{position:absolute;top:0;left:calc(8px + (var(--i) + .5)/6*(100% - 16px));translate:-50%;width:70px;height:20px;opacity:.8;transition:left .8s;background:linear-gradient(var(--sun),var(--sun)) 50% 3px/60px 3px no-repeat,linear-gradient(var(--sun),var(--sun)) 44% 9px/38px 3px no-repeat,linear-gradient(var(--sun),var(--sun)) 56% 15px/18px 3px no-repeat}
+.dial{padding:0 8px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.dial button{min-height:44px;padding:0;border:0;background:none;font-weight:500;opacity:.86}
+.dial [aria-pressed=true]{opacity:1;font-weight:700;text-decoration:underline 3px var(--sun);text-underline-offset:7px}
+.ask{position:relative;font-size:clamp(32px,4.7vw,50px);line-height:1;padding:4px var(--x) 0;text-wrap:pretty}
+.ask h1{display:inline;font:inherit}.ask span{white-space:nowrap}
+.ask select{appearance:none;font:inherit;line-height:1;height:max(44px,1.2em);padding:0 2px 2px 0;margin:1px 0 2px;border:0;border-bottom:3px solid var(--sun);border-radius:0;color:#fff;max-width:100%;background:linear-gradient(-45deg,var(--sun) 50%,transparent 51%) 100% 100%/10px 10px no-repeat}.ask select:hover{background-color:rgb(255 255 255/.12)}
+.ask option{font:17px system-ui,sans-serif;color:#0b2a33;background:#fff}
+#ruler{position:absolute;visibility:hidden;white-space:pre;left:0}
+.pre{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:14px var(--x) 0}.pre::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
+.pre button{flex:none;min-height:44px;padding:0 16px;border:1.5px solid rgb(255 255 255/.5);border-radius:22px;background:none;font-weight:500}.pre button:hover{background:rgb(255 255 255/.14)}
+.scene :focus-visible{outline-color:#fff}
+
+.nav{position:sticky;top:0;z-index:4;display:flex;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{flex:1;display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;padding-left:var(--x)}
+.tabs button{flex:none;min-height:52px;padding:0 8px;margin:0 -8px;border:0;background:none;font-weight:500;color:var(--dim)}
+.tabs [aria-pressed=true]{color:var(--ink);font-weight:700;background:linear-gradient(var(--hot),var(--hot)) 50% 100%/calc(100% - 16px) 4px no-repeat}
+#arr{flex:none;width:40px;border:0;background:none;font-size:26px;line-height:1;padding:0 0 4px}@media(hover:none){#arr{display:none}}
+#fbtn{flex:none;display:flex;align-items:center;gap:7px;padding:0 var(--x) 0 14px;border:0;border-left:1px solid var(--line);background:none;font-weight:700}#fbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}#fbtn[aria-expanded=true]{color:var(--hot)}
+#panel{border-bottom:1px solid var(--line);padding:18px var(--x) 22px;display:grid;gap:16px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.fields label:first-child{grid-column:1/-1}
+label{display:grid;gap:4px;font-weight:700}label :is(select,input){font-weight:400;width:100%;min-height:48px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.flags{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:22px;background:none;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+main{padding:12px var(--x) 130px}
+#say{color:var(--dim)}#on{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#on:empty{display:none}
+h2{font-size:clamp(32px,4.6vw,48px);line-height:1;padding:34px 0 12px}h2 small{font:500 16px "Sofia Sans",system-ui,sans-serif;color:var(--dim);margin-left:10px;white-space:nowrap}
+.cards{display:grid}.cards>h2:first-child{padding-top:10px}
+.card{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:10px;align-content:start;padding:20px 0 14px;border-top:1px solid var(--line)}
+.num{font-size:50px;line-height:.82;letter-spacing:-.01em;color:var(--hot);padding-top:3px}.num.b{color:var(--ink)}.num.c{color:var(--dim)}
+h3{font-size:21px;line-height:1.2;font-weight:700;padding-right:42px}
+.meta{color:var(--dim);font-size:16px;margin-top:3px}.txt{margin-top:8px}.facts{margin-top:8px}
+.save{position:absolute;right:-9px;top:11px;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}.save svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.8}.save[aria-pressed=true] svg{fill:var(--hot);stroke:var(--hot)}
+.more{position:relative;margin-top:2px}.more>a,summary{font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline 1.5px;text-underline-offset:5px}
+.more>a{position:absolute;left:0;top:0}.more>details{padding-left:0}.more>a+details>summary{margin-left:76px}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+details>div{display:grid;gap:10px;padding:4px 0 12px}.warn{border-left:0;font-weight:500;color:var(--hot)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:16px}dt{color:var(--dim)}dd{overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.first{grid-template-columns:auto minmax(0,1fr);column-gap:clamp(14px,2.4vw,30px);border-top:0;padding-top:6px}.first .save{top:-3px}
+.first .num{font-size:clamp(88px,15vw,168px);line-height:.76;padding-top:6px}.first h3{font-size:clamp(35px,5.4vw,60px);line-height:.98}.first .txt{font-size:19px;max-width:62ch}
+@media(max-width:599px){.first>.body{display:contents}.first .num{grid-row:1/3}.first :is(h3,.meta){grid-column:2}.first :is(.txt,.facts,.more){grid-column:1/-1}}
+.lucky{--ink:#250b02;--dim:#54200d;--line:#250b0233;--hot:#250b02;background:#ff7f50;color:var(--ink);border-radius:18px;padding:6px 16px 16px;margin:14px 0 6px}
+.lucky h2{padding:16px 0 4px}.lucky .card{border:0;padding-top:10px}.lucky .chip{border-color:#250b0266}
+.none{padding:26px 0;max-width:56ch}.none .acts{margin-top:14px}
+#next{width:100%;min-height:54px;margin-top:20px;border:1.5px solid var(--ink);border-radius:27px;background:none;font-weight:700}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--dim);display:grid;gap:10px;font-size:16px;max-width:72ch}
+.bar{position:fixed;left:50%;translate:-50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;width:min(500px,100% - 24px);background:var(--bar);color:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgb(4 20 26/.35)}
+.bar button{flex:1 1 auto;min-height:56px;padding:0 10px;border:0;background:none;font-weight:700;white-space:nowrap}.bar [aria-pressed=true]{box-shadow:inset 0 -5px #ff7f50}.bar .dice{background:#ff7f50;color:#250b02}
+.short{display:none}@media(max-width:599px){.long{display:none}.short{display:inline}}
+.bar :focus-visible{outline-color:#fff;outline-offset:-5px}
+@media(min-width:600px){.pre{flex-wrap:wrap}}
+@media(min-width:960px){.bar{left:auto;right:24px;translate:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:52px}.cards>:is(h2,.first,.lucky,.none){grid-column:1/-1}.card{grid-template-columns:74px minmax(0,1fr)}.first{grid-template-columns:auto minmax(0,1fr)}.num{font-size:58px}.first .num{font-size:168px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="scene" id="scene" data-t="night">
+  <div class="sky"><i class="sun"></i><svg viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs><linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:var(--s3);stop-opacity:0"/><stop offset="1" style="stop-color:var(--s3);stop-opacity:.8"/></linearGradient><path id="leaf" d="M0 0C16 -13 44 -14 66 9C44 -3 20 -1 0 5Z"/></defs>
+<g class="stars" fill="#fff"><circle cx="389" cy="45" r="1.6"/><circle cx="87" cy="138" r="1.2"/><circle cx="70" cy="131" r="0.8"/><circle cx="520" cy="25" r="0.9"/><circle cx="509" cy="208" r="0.9"/><circle cx="268" cy="160" r="1.9"/><circle cx="693" cy="104" r="2.0"/><circle cx="56" cy="216" r="1.1"/><circle cx="173" cy="37" r="1.2"/><circle cx="979" cy="52" r="1.5"/><circle cx="767" cy="98" r="1.5"/><circle cx="75" cy="22" r="1.0"/><circle cx="816" cy="111" r="1.2"/><circle cx="703" cy="118" r="1.2"/><circle cx="953" cy="177" r="1.1"/><circle cx="689" cy="135" r="1.9"/><circle cx="875" cy="78" r="2.0"/><circle cx="142" cy="109" r="1.7"/><circle cx="182" cy="126" r="0.8"/><circle cx="802" cy="193" r="1.5"/><circle cx="1051" cy="84" r="1.6"/><circle cx="713" cy="148" r="1.3"/><circle cx="1008" cy="237" r="1.4"/><circle cx="797" cy="23" r="1.6"/><circle cx="777" cy="248" r="1.8"/><circle cx="342" cy="101" r="1.6"/><circle cx="27" cy="120" r="1.0"/><circle cx="141" cy="22" r="1.7"/><circle cx="155" cy="68" r="1.3"/><circle cx="1046" cy="28" r="1.3"/><circle cx="659" cy="222" r="1.8"/><circle cx="1037" cy="75" r="1.3"/><circle cx="431" cy="222" r="1.9"/><circle cx="181" cy="51" r="1.1"/><circle cx="280" cy="125" r="1.5"/><circle cx="315" cy="9" r="1.3"/><circle cx="443" cy="145" r="1.9"/><circle cx="829" cy="133" r="1.5"/><circle cx="811" cy="21" r="1.9"/><circle cx="936" cy="220" r="1.8"/><circle cx="471" cy="105" r="0.9"/><circle cx="761" cy="23" r="0.9"/><circle cx="251" cy="47" r="1.2"/><circle cx="63" cy="8" r="1.0"/></g>
+<path fill="var(--m1)" opacity=".75" d="M0 350C80 328 150 300 214 290C276 296 336 328 430 356C500 374 560 384 640 396V420H0Z"/>
+<path fill="var(--m1)" d="M560 420C700 412 800 374 880 320C940 278 985 236 1018 212C1026 206 1032 210 1040 214C1047 209 1054 205 1062 210C1092 230 1126 270 1166 306C1180 318 1190 326 1200 332V420Z"/>
+<path fill="var(--m1b)" d="M1040 214C1047 209 1054 205 1062 210C1092 230 1126 270 1166 306C1180 318 1190 326 1200 332V420H1000C1044 374 1062 334 1050 292C1041 264 1046 238 1040 214Z"/>
+<path fill="var(--s3)" opacity=".55" d="M838 318C880 306 926 308 962 312C1010 302 1086 308 1136 318C1080 327 894 330 838 318Z"/>
+<rect y="292" width="1200" height="128" fill="url(#mist)"/>
+<path fill="var(--m2)" d="M0 386C120 364 240 368 340 380C440 392 520 396 620 392C740 386 820 378 930 384C1040 390 1120 378 1200 370V420H0Z"/>
+<g class="lamps" fill="#ffd58a"><circle cx="63" cy="407" r="1.4"/><circle cx="173" cy="407" r="1.3"/><circle cx="31" cy="407" r="2.2"/><circle cx="387" cy="413" r="1.9"/><circle cx="278" cy="402" r="1.6"/><circle cx="82" cy="401" r="2.0"/><circle cx="126" cy="407" r="2.0"/><circle cx="166" cy="404" r="1.5"/><circle cx="173" cy="412" r="2.2"/><circle cx="901" cy="412" r="2.0"/><circle cx="1140" cy="412" r="2.0"/><circle cx="1188" cy="402" r="1.8"/><circle cx="1014" cy="404" r="1.3"/><circle cx="1020" cy="398" r="1.6"/><circle cx="888" cy="402" r="1.9"/><circle cx="894" cy="414" r="1.7"/><circle cx="973" cy="414" r="2.2"/><circle cx="947" cy="414" r="1.6"/><circle cx="1134" cy="402" r="1.5"/><circle cx="913" cy="401" r="1.5"/><circle cx="868" cy="409" r="2.1"/><circle cx="1174" cy="412" r="1.7"/></g>
+<g fill="var(--m3)"><path d="M462 420C480 411 500 407 526 406H662C684 407 702 412 716 420Z"/><path d="M513.0 407V401H528.9V387H571.1V401H587.0V407ZM506.0 383.6Q510.4 387.0 519.2 387.0H580.8Q589.6 387.0 594.0 383.6Q570.2 381.8 561.4 376.5H538.6Q529.8 381.8 506.0 383.6ZM538.6 377.5V368.0H561.4V377.5ZM510.0 364.6Q514.0 368.0 522.0 368.0H578.0Q586.0 368.0 590.0 364.6Q568.4 362.8 560.4 357.5H539.6Q531.6 362.8 510.0 364.6ZM539.6 358.5V349.0H560.4V358.5ZM514.0 345.6Q517.6 349.0 524.8 349.0H575.2Q582.4 349.0 586.0 345.6Q566.6 343.8 559.4 338.5H540.6Q533.4 343.8 514.0 345.6ZM540.6 339.5V330.0H559.4V339.5ZM518.0 326.6Q521.2 330.0 527.6 330.0H572.4Q578.8 330.0 582.0 326.6Q564.7 324.8 558.3 319.5H541.7Q535.3 324.8 518.0 326.6ZM541.7 320.5V311.0H558.3V320.5ZM522.0 307.6Q524.8 311.0 530.4 311.0H569.6Q575.2 311.0 578.0 307.6Q562.9 305.8 557.3 300.5H542.7Q537.1 305.8 522.0 307.6ZM542.7 301.5V292.0H557.3V301.5ZM526.0 288.6Q528.4 292.0 533.2 292.0H566.8Q571.6 292.0 574.0 288.6Q561.0 286.8 556.2 281.5H543.8Q539.0 286.8 526.0 288.6ZM543.8 282.5V273.0H556.2V282.5ZM530.0 269.6Q532.0 273.0 536.0 273.0H564.0Q568.0 273.0 570.0 269.6Q559.2 267.8 555.2 262.5H544.8Q540.8 267.8 530.0 269.6ZM544.8 263.5V254.0H555.2V263.5ZM547 262.5L550 245.0L553 262.5Z"/><path d="M608.0 407V401H619.1V387H648.9V401H660.0V407ZM603.0 383.6Q606.1 387.0 612.3 387.0H655.7Q661.9 387.0 665.0 383.6Q648.3 381.8 642.1 376.5H625.9Q619.7 381.8 603.0 383.6ZM625.9 377.5V368.0H642.1V377.5ZM607.5 364.6Q610.1 368.0 615.5 368.0H652.5Q657.9 368.0 660.5 364.6Q646.2 362.8 640.9 357.5H627.1Q621.8 362.8 607.5 364.6ZM627.1 358.5V349.0H640.9V358.5ZM612.0 345.6Q614.2 349.0 618.6 349.0H649.4Q653.8 349.0 656.0 345.6Q644.1 343.8 639.7 338.5H628.3Q623.9 343.8 612.0 345.6ZM628.3 339.5V330.0H639.7V339.5ZM631 338.5L634 321.0L637 338.5Z"/>
+<path d="M58 420C62 380 72 338 95 300L101 303C82 342 74 382 73 420Z"/><g transform="translate(98 300) scale(1)"><use href="#leaf" transform="rotate(-168) scale(0.95)"/><use href="#leaf" transform="rotate(-140) scale(1)"/><use href="#leaf" transform="rotate(-104) scale(0.9)"/><use href="#leaf" transform="rotate(-66) scale(0.95)"/><use href="#leaf" transform="rotate(-32) scale(1.05)"/><use href="#leaf" transform="rotate(2) scale(1)"/><use href="#leaf" transform="rotate(24) scale(0.8)"/><use href="#leaf" transform="rotate(168) scale(0.8)"/></g><path d="M146 420C146 388 145 358 148 330L153 331C153 360 155 390 156 420Z"/><g transform="translate(150 330) scale(0.8)"><use href="#leaf" transform="rotate(-168) scale(0.95)"/><use href="#leaf" transform="rotate(-140) scale(1)"/><use href="#leaf" transform="rotate(-104) scale(0.9)"/><use href="#leaf" transform="rotate(-66) scale(0.95)"/><use href="#leaf" transform="rotate(-32) scale(1.05)"/><use href="#leaf" transform="rotate(2) scale(1)"/><use href="#leaf" transform="rotate(24) scale(0.8)"/><use href="#leaf" transform="rotate(168) scale(0.8)"/></g><path d="M0 420V404C50 398 120 402 190 420Z"/>
+<path d="M758 407C776 416 818 417 844 401C838 413 824 422 806 424H784C770 422 762 416 758 407Z"/><path d="M796 408V332H799V408Z"/></g>
+<path fill="var(--sail)" d="M801 334C826 346 838 370 842 397L801 402Z"/></svg><p id="now">Бали</p></div>
+  <div class="sea"><i class="glit"></i>
+    <div class="dial" id="dial" role="group" aria-label="Время дня"></div>
+    <div class="ask"><h1>Что делать на Бали</h1>, если я <span><select id="from" aria-label="Где вы"></select>,</span> <span><select id="who" aria-label="С кем"></select>,</span> <select id="day" aria-label="День"></select> <select id="time" aria-label="Время"></select> и готов ехать <select id="max" aria-label="Сколько ехать"></select><b id="ruler" aria-hidden="true"></b></div>
+    <div class="pre" id="pre" role="group" aria-label="Готовые варианты"></div>
+  </div>
+</header>
+<div id="top"></div>
+<nav class="nav" aria-label="Категории"><div class="tabs" id="cats"></div><button id="arr" aria-label="Ещё категории">›</button><button id="fbtn" aria-expanded="false" aria-controls="panel" aria-label="Поиск и фильтры"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><span id="fnum">Фильтры</span></button></nav>
+<section id="panel" hidden>
+  <div class="fields">
+    <label>Найти по слову<input type="search" id="q" placeholder="стейк, сауна, Uluwatu" autocomplete="off"></label>
+    <label>Классность<select id="min"><option value="0">любая</option><option value="7">от 7</option><option value="8">от 8</option><option value="9">от 9</option></select></label>
+    <label>Цена на одного<select id="price"><option value="4">любая</option><option value="0">бесплатно</option><option value="1">до 100 тыс. рупий</option><option value="2">до 300 тыс. рупий</option><option value="3">до 1 млн рупий</option></select></label>
+    <label>На чём<select id="mode"><option value="scooter">скутер</option><option value="car">машина</option></select></label>
+  </div>
+  <div class="flags" id="flags"></div>
+  <button class="chip" id="reset" style="justify-self:start">Сбросить всё</button>
+</section>
+<main>
+  <p id="say" role="status">Загружаю базу…</p>
+  <div id="on"></div>
+  <div class="cards" id="list"></div>
+  <button id="next" hidden>Показать ещё</button>
+  <footer><p>Классность из 10 поставил Claude по описаниям в базе: насколько вариант сильный на фоне всего острова. Это не рейтинг Google и не отзывы.</p><p>Данные собраны 25 декабря 2026 года. Место подтверждено у 1000 вариантов из 1039, часы у 600, цена у 506. Остальное уточняйте по карте или контакту.</p></footer>
+</main>
+<div class="bar"><button id="bpick" aria-pressed="true">Варианты</button><button id="blist" aria-pressed="false">Мой список</button><button class="dice" id="roll"><span class="long">Выбрать за меня</span><span class="short">За меня</span></button></div>
+
+<script>
+{
+const NODES=["Букит (Улувату–Унгасан)","Восток (Амед)","Восток (Сидемен)","Горы: Бедугул–Мундук","Горы: Кинтамани","Денпасар","Джимбаран","Кута–Легиан–Тубан","Нуса-Дуа–Беноа","Нуса-Пенида–Лембонган","Переренан–Сесех","Санур","Север (Ловина–Сингараджа)","Северо-запад (Пемутеран)","Семиньяк–Керобокан","Табанан и запад","Убуд и окрестности","Чангу–Берава"];
+const ROAD={"scooter0":[[0,180,105,145,130,40,15,30,30,120,65,40,190,245,45,80,80,65],[180,0,205,240,210,155,165,165,160,220,175,140,290,355,170,190,160,165],[105,205,0,155,125,80,90,90,85,145,95,65,215,275,95,115,75,85],[145,240,155,0,130,105,130,115,125,185,90,105,230,270,100,115,80,80],[130,210,125,130,0,90,115,105,110,170,105,90,210,265,105,100,50,95],[40,155,80,105,90,0,25,15,30,95,25,15,165,215,15,60,40,25],[15,165,90,130,115,25,0,15,15,105,50,25,175,240,30,75,65,50],[30,165,90,115,105,15,15,0,25,105,35,25,175,225,15,70,55,35],[30,160,85,125,110,30,15,25,0,100,55,20,170,245,40,70,60,55],[120,220,145,185,170,95,105,105,100,0,120,80,230,310,110,130,120,120],[65,175,95,90,105,25,50,35,55,120,0,40,160,200,25,45,60,10],[40,140,65,105,90,15,25,25,20,80,40,0,150,230,30,50,40,40],[190,290,215,230,210,165,175,175,170,230,160,150,0,340,170,185,160,150],[245,355,275,270,265,215,240,225,245,310,200,230,340,0,210,225,215,190],[45,170,95,100,105,15,30,15,40,110,25,30,170,210,0,55,55,20],[80,190,115,115,100,60,75,70,70,130,45,50,185,225,55,0,50,35],[80,160,75,80,50,40,65,55,60,120,60,40,160,215,55,50,0,60],[65,165,85,80,95,25,50,35,55,120,10,40,150,190,20,35,60,0]],"scooter1":[[0,230,130,205,170,60,20,50,40,165,100,65,255,280,70,100,105,85],[230,0,255,280,245,205,225,220,210,280,230,180,360,410,225,245,180,210],[130,255,0,175,140,115,135,130,120,190,140,90,255,305,135,140,75,120],[205,280,175,0,165,160,185,170,170,240,150,140,280,330,165,165,100,130],[170,245,140,165,0,125,150,145,135,205,150,105,245,295,150,130,65,135],[60,205,115,160,125,0,40,30,45,125,45,25,215,280,30,100,60,40],[20,225,135,185,150,40,0,30,25,145,80,45,235,300,50,120,85,65],[50,220,130,170,145,30,30,0,30,140,60,40,230,280,30,100,80,40],[40,210,120,170,135,45,25,30,0,130,90,30,220,300,50,105,70,70],[165,280,190,240,205,125,145,140,130,0,170,100,290,370,145,175,140,165],[100,230,140,150,150,45,80,60,90,170,0,70,210,260,45,80,85,20],[65,180,90,140,105,25,45,40,30,100,70,0,190,270,45,75,40,65],[255,360,255,280,245,215,235,230,220,290,210,190,0,410,225,245,180,190],[280,410,305,330,295,280,300,280,300,370,260,270,410,0,275,295,230,240],[70,225,135,165,150,30,50,30,50,145,45,45,225,275,0,95,85,35],[100,245,140,165,130,100,120,100,105,175,80,75,245,295,95,0,65,60],[105,180,75,100,65,60,85,80,70,140,85,40,180,230,85,65,0,90],[85,210,120,130,135,40,65,40,70,165,20,65,190,240,35,60,90,0]],"car0":[[0,205,120,170,160,50,20,40,35,135,85,55,220,270,60,90,100,80],[205,0,225,270,240,165,185,180,175,230,190,150,315,390,190,210,180,180],[120,225,0,180,150,90,110,105,100,155,105,75,240,305,115,135,90,95],[170,270,180,0,150,120,150,135,145,200,100,120,250,300,135,135,90,90],[160,240,150,150,0,110,140,135,130,185,115,105,240,300,135,120,60,105],[50,165,90,120,110,0,30,25,35,95,35,15,180,240,25,75,50,30],[20,185,110,150,140,30,0,20,20,115,65,35,200,270,40,95,80,60],[40,180,105,135,135,25,20,0,30,110,55,30,195,255,20,90,75,45],[35,175,100,145,130,35,20,30,0,105,70,25,190,275,45,85,70,65],[135,230,155,200,185,95,115,110,105,0,130,80,245,335,120,140,125,125],[85,190,105,100,115,35,65,55,70,130,0,50,170,220,45,55,75,10],[55,150,75,120,105,15,35,30,25,80,50,0,165,255,40,60,45,45],[220,315,240,250,240,180,200,195,190,245,170,165,0,370,205,205,180,160],[270,390,305,300,300,240,270,255,275,335,220,255,370,0,255,255,240,210],[60,190,115,135,135,25,40,20,45,120,45,40,205,255,0,90,75,45],[90,210,135,135,120,75,95,90,85,140,55,60,205,255,90,0,60,45],[100,180,90,90,60,50,80,75,70,125,75,45,180,240,75,60,0,75],[80,180,95,90,105,30,60,45,65,125,10,45,160,210,45,45,75,0]],"car1":[[0,270,150,240,210,90,30,75,55,190,150,90,300,330,105,120,150,120],[270,0,310,330,300,235,260,260,245,300,270,200,420,480,275,300,210,240],[150,310,0,230,200,145,170,170,155,210,170,110,320,380,185,200,110,140],[240,330,230,0,210,200,225,210,210,265,180,165,330,390,240,210,120,150],[210,300,200,210,0,170,210,210,195,250,180,150,300,360,220,180,90,150],[90,235,145,200,170,0,60,50,60,135,70,35,255,330,50,135,80,60],[30,260,170,225,210,60,0,45,35,160,120,60,280,360,75,150,120,90],[75,260,170,210,210,50,45,0,45,160,90,60,270,330,40,135,120,60],[55,245,155,210,195,60,35,45,0,145,130,45,265,375,75,145,105,105],[190,300,210,265,250,135,160,160,145,0,205,100,320,430,175,200,160,190],[150,270,170,180,180,70,120,90,130,205,0,105,240,300,100,105,120,30],[90,200,110,165,150,35,60,60,45,100,105,0,220,330,75,100,60,90],[300,420,320,330,300,255,280,270,265,320,240,220,0,480,295,285,210,210],[330,480,380,390,360,330,360,330,375,430,300,330,480,0,360,345,270,270],[105,275,185,240,220,50,75,40,75,175,100,75,295,360,0,165,130,90],[120,300,200,210,180,135,150,135,145,200,105,100,285,345,165,0,90,75],[150,210,110,120,90,80,120,120,105,160,120,60,210,270,130,90,0,120],[120,240,140,150,150,60,90,60,105,190,30,90,210,270,90,75,120,0]]};
+const SUN={"2026-12-25":["05:59","18:38"],"2026-12-26":["06:00","18:38"],"2026-12-27":["06:00","18:39"],"2026-12-28":["06:01","18:39"],"2026-12-29":["06:02","18:40"],"2026-12-30":["06:02","18:40"],"2026-12-31":["06:03","18:41"],"2027-01-01":["06:03","18:41"],"2027-01-02":["06:04","18:41"],"2027-01-03":["06:04","18:42"],"2027-01-04":["06:05","18:42"],"2027-01-05":["06:05","18:43"],"2027-01-06":["06:06","18:43"],"2027-01-07":["06:06","18:43"],"2027-01-08":["06:07","18:44"],"2027-01-09":["06:07","18:44"],"2027-01-10":["06:08","18:44"],"2027-01-11":["06:08","18:45"],"2027-01-12":["06:09","18:45"],"2027-01-13":["06:09","18:45"],"2027-01-14":["06:10","18:45"],"2027-01-15":["06:10","18:46"],"2027-01-16":["06:11","18:46"],"2027-01-17":["06:11","18:46"],"2027-01-18":["06:12","18:46"],"2027-01-19":["06:12","18:46"],"2027-01-20":["06:13","18:46"]};
+const TIDE={"2026-12-25":["11:29, 23:01","05:01, 16:35"],"2026-12-26":["12:10, 23:46","05:43, 17:24"],"2026-12-27":["12:50","06:24, 18:12"],"2026-12-28":["00:30, 13:30","07:04, 19:02"],"2026-12-29":["01:15, 14:11","07:42, 19:54"],"2026-12-30":["01:58, 14:55","08:19, 20:52"],"2026-12-31":["02:43, 15:42","08:57, 22:02"],"2027-01-01":["03:39, 17:14","09:55"],"2027-01-02":["05:22, 18:22","00:11, 11:07"],"2027-01-03":["07:11, 19:18","01:31, 12:26"],"2027-01-04":["08:22, 20:03","02:21, 13:32"],"2027-01-05":["09:08, 20:41","02:58, 14:23"],"2027-01-06":["09:45, 21:14","03:30, 15:04"],"2027-01-07":["10:16, 21:46","03:59, 15:40"],"2027-01-08":["10:46, 22:16","04:27, 16:14"],"2027-01-09":["11:15, 22:46","04:54, 16:46"],"2027-01-10":["11:43, 23:15","05:21, 17:18"]};
+const HOL={"2026-12-25":["Рождество, государственный выходной"],"2026-12-26":["Длинные выходные до 27 декабря, на юге людно"],"2026-12-31":["Канун Нового года"],"2027-01-01":["Новый год, государственный выходной"],"2027-01-05":["Государственный выходной"],"2027-01-13":["Галунган"]};
+const CATS=["Кофе и чай","Еда","Тело и отдых","Спорт","Море и пляж","Природа и дороги","Культура и руками","Вечер","Люди, работа, учёба","Стиль и покупки","Афиша","Редкое","Классика и экскурсии","Адреналин и аттракционы","Поездки с ночёвкой"];
+const AREAS=["Чангу–Берава","Переренан–Сесех","Семиньяк–Керобокан","Кута–Легиан–Тубан","Джимбаран","Букит (Улувату–Унгасан)","Нуса-Дуа–Беноа","Санур","Денпасар","Убуд и окрестности","Табанан и запад","Горы (Бедугул–Мундук–Кинтамани)","Север (Ловина–Сингараджа)","Северо-запад (Пемутеран)","Восток (Сидемен–Чандидаса–Амед)","Нуса-Пенида–Лембонган","За пределами Бали","Весь остров"];
+
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DA=['в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу','в воскресенье'],DS=['пн','вт','ср','чт','пт','сб','вс'],MO=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const FROM=[['Чангу–Берава','в Чангу','Чангу'],['Переренан–Сесех','в Переренане','Переренан'],['Семиньяк–Керобокан','в Семиньяке','Семиньяк'],['Кута–Легиан–Тубан','в Куте','Кута и Легиан'],['Джимбаран','в Джимбаране','Джимбаран'],['Букит (Улувату–Унгасан)','на Буките','Букит'],['Нуса-Дуа–Беноа','в Нуса-Дуа','Нуса-Дуа'],['Санур','в Сануре','Санур'],['Денпасар','в Денпасаре','Денпасар'],['Убуд и окрестности','в Убуде','Убуд'],['Табанан и запад','в Табанане','Табанан'],['Горы: Бедугул–Мундук','в Мундуке','Мундук и Бедугул'],['Горы: Кинтамани','в Кинтамани','Кинтамани'],['Восток (Сидемен)','в Сидемене','Сидемен и восток'],['Восток (Амед)','в Амеде','Амед'],['Север (Ловина–Сингараджа)','в Ловине','Ловина и север'],['Северо-запад (Пемутеран)','в Пемутеране','Пемутеран'],['Нуса-Пенида–Лембонган','на Лембонгане','Пенида и Лембонган']];
+const NAME=Object.fromEntries(FROM.map(f=>[f[0],f[2]]));
+const WHO=[['any','с кем угодно'],['solo','один'],['duo','вдвоём'],['group','компанией']];
+const TIME=[['any','в любое время',720],['now','прямо сейчас',0],['dawn','на рассвете',330],['am','утром',540],['noon','днём',780],['set','на закате',1020],['eve','вечером',1170],['night','ночью',1380]];
+const DIAL=[['dawn','Рассвет'],['am','Утро'],['noon','День'],['set','Закат'],['eve','Вечер'],['night','Ночь']];
+const MAX=[[999,'куда угодно'],[15,'до 15 минут'],[30,'до 30 минут'],[45,'до 45 минут'],[90,'до 1,5 часа']],WIDER={15:30,30:45,45:90,90:999};
+const CAT=[[-1,'Всё'],[1,'Поесть'],[4,'Море'],[13,'Адреналин'],[5,'Природа'],[7,'Бары и музыка'],[10,'События'],[12,'Экскурсии'],[2,'Массаж и баня'],[14,'С ночёвкой'],[11,'Редкое'],[0,'Кофе'],[3,'Спорт'],[6,'Культура'],[9,'Покупки'],[8,'Люди и работа']];
+const FLAG=[['calm','Спокойно'],['local','Не туристическое'],['rain','Можно в дождь'],['known','Точно открыто'],['free','Без брони']];
+const PRE=[['Сейчас рядом',{time:'now',max:30}],['Поесть рядом',{cat:1,max:15,time:'now'}],['Закат вдвоём',{who:'duo',time:'set',max:45}],['Вечер компанией',{who:'group',time:'eve',cat:7,max:45}],['Спокойно одному',{who:'solo',calm:1,max:45}],['Идёт дождь',{rain:1,max:45}]];
+const TIER=[[9,'Ради этого стоит ехать','9 и выше из 10'],[8,'Очень круто','8–8,5 из 10'],[7,'Хорошо','7–7,5 из 10'],[0,'Если по пути','до 6,5 из 10']];
+const BASE={from:FROM[0][0],max:999,who:'any',day:0,time:'any',cat:-1,min:0,price:4,mode:'scooter',q:'',calm:0,local:0,rain:0,known:0,free:0,tab:'pick'};
+const BOOKT=['не нужна','желательна','обязательна'],SEL=['from','who','day','time','max','min','price','mode'];
+let st={...BASE},R=[],by={},marks={},db=null,shown=20,lucky=null,res=[],today='';
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+/* время Бали (UTC+8), что бы ни стояло на телефоне */
+const bali=()=>new Date(Date.now()+288e5);
+const iso=d=>d.toISOString().slice(0,10);
+const dayAt=n=>{const d=bali();d.setUTCDate(d.getUTCDate()+n);return d};
+const dow=d=>(d.getUTCDay()+6)%7;
+const hm=m=>{m=((m%1440)+1440)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const mins=()=>{const n=bali();return n.getUTCHours()*60+n.getUTCMinutes()};
+const when=()=>st.time==='now'?{n:0,min:mins()}:{n:st.day,min:TIME.find(x=>x[0]===st.time)[2]};
+const at=(w,add)=>{let min=w.min+add,n=w.n;while(min>=1440){min-=1440;n++}const d=dayAt(n);return{iso:iso(d),dow:dow(d),min}};
+const part=m=>m<270?32:m<420?1:m<660?2:m<960?4:m<1050?12:m<1140?24:m<1380?48:32;
+const phase=m=>m<300?'night':m<420?'dawn':m<660?'am':m<990?'noon':m<1130?'set':m<1320?'eve':'night';
+const word=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
+const num=b=>String(b).replace('.',',');
+
+const road=(r,w)=>{const a=NODES.indexOf(st.from);if(a<0||r.z<0)return 0;if(a===r.z)return 10;const pk=(w.min>=960&&w.min<1200)||(w.min>=420&&w.min<600)?1:0;return ROAD[st.mode+pk][a][r.z]};
+const way=m=>m<=10?'рядом':m<60?'около '+m+' мин':'около '+(m/60|0)+' ч'+(m%60?' '+m%60+' мин':'');
+const onDay=(r,t)=>!(r.i&&(t.iso<r.i||t.iso>r.j))&&!(r.y&&!r.Y&&!(r.y>>t.dow&1))&&!(r.e&&r.e.length>1&&!r.e[t.dow]);
+/* 1 открыто, 0 неизвестно, -1 закрыто */
+const open=(r,t)=>{
+  if(r.i&&(t.iso<r.i||t.iso>r.j))return[-1,'Не в эту дату'];
+  if(r.y&&!r.Y&&!(r.y>>t.dow&1))return[-1,'Не в этот день недели'];
+  if(r.f){const n=r.f.find(x=>x>=t.min);return n===undefined?[-1,'Сеансы на этот день закончились']:[n-t.min<=120?1:0,'Начало в '+hm(n)]}
+  if(!r.e)return[0,''];
+  const day=d=>r.e.length===1?r.e[0]:r.e[d],y=day((t.dow+6)%7),e=day(t.dow);
+  if(y&&y[1]>=0&&y[1]<=y[0]&&t.min<y[1]-40)return[1,'Открыто до '+hm(y[1])];
+  if(!e)return[-1,'Выходной в этот день'];
+  let[o,c]=e;if(c>=0&&c<=o)c+=1440;
+  if(t.min<o)return o-t.min<=90?[0,'Откроется в '+hm(o)]:[-1,'Закрыто, откроется в '+hm(o)];
+  if(c>=0&&t.min>c-Math.max(40,Math.min(r.h,8)*42))return[-1,'Поздно, работает до '+hm(c)];
+  return[1,c>=0?'Открыто до '+(c===1440?'24:00':hm(c)):'Открыто с '+hm(o)+', закрытие уточнить'];
+};
+/* порядок: строго по классности; при равной оценке сначала открытое, подходящее и близкое, в «Всё» ещё и разное */
+const find=()=>{
+  const w=when(),any=st.time==='any',words=st.q.toLowerCase().replace(/ё/g,'е').split(/\s+/).filter(x=>x.length>1),out=[];
+  for(const r of R){
+    if(!words.length&&marks[r.id]&&marks[r.id].s!=='want')continue;
+    if(words.length){const t=r.T||(r.T=[r.n,r.s,r.d,r.t,r.w,CATS[r.c],AREAS[r.a]].join(' ').toLowerCase().replace(/ё/g,'е'));if(!words.every(x=>t.includes(x)))continue}
+    const trip=r.c===14;
+    if(!words.length){
+      if(st.cat>=0?r.c!==st.cat&&!(r.A||[]).includes(st.cat):trip||r.h>=20)continue;
+      if(st.who!=='any'&&(st.who==='solo'?r.o:r.b)<3)continue;
+      if(r.B<st.min||r.l>st.price||st.calm&&r.k<4||st.local&&r.u>2||st.rain&&!r.r||st.free&&r.q)continue;
+    }
+    const far=!trip&&r.z<0,m=trip||far?0:road(r,w);
+    if(m<0||!words.length&&!trip&&(far?st.max<45:m>st.max))continue;
+    if(!words.length&&!trip&&r.c!==10&&(st.time==='set'&&!(r.m&8)||st.time==='dawn'&&!(r.m&1)))continue;
+    let o=[0,''],fit=true;const t=at(w,m);
+    if(!trip){
+      if(any){if(!onDay(r,t)&&!words.length)continue}
+      else{o=open(r,t);fit=(part(t.min)&r.m)>0;
+        if(st.cat===10&&r.c===10&&st.time!=='now'&&onDay(r,t)){fit=true;if(o[0]<0)o=[0,'']}
+        if(!words.length&&(o[0]<0||!o[0]&&!fit||st.known&&o[0]!==1))continue}
+    }
+    out.push({r,m,o,hit:words.length&&words.every(x=>r.n.toLowerCase().includes(x))?1:0,
+      s:(st.who==='solo'?r.o:st.who==='any'?Math.max(r.o,r.b):r.b)*.5+(o[0]===1?2:0)+(fit?1:-1.5)+(r.K&1)*.5+(r.K&2?.5:0)-(far?1.5:m/30)+(st.who==='group'&&r.g?1.5:0)});
+  }
+  out.sort((a,b)=>b.hit-a.hit||b.r.B-a.r.B||b.s-a.s);
+  if(st.cat>=0||words.length)return out;
+  const mix=[];
+  for(let i=0,j;i<out.length;i=j){
+    for(j=i;j<out.length&&out[j].r.B===out[i].r.B;)j++;
+    const pool=out.slice(i,j),c={};
+    while(pool.length){let k=0,best=-1e9;pool.forEach((x,n)=>{const v=x.s-1.6*(c[x.r.c]||0);if(v>best){best=v;k=n}});const x=pool.splice(k,1)[0];c[x.r.c]=(c[x.r.c]||0)+1;mix.push(x)}
+  }
+  return mix;
+};
+
+const dur=h=>h>=24?Math.max(1,Math.round((h-6)/24))+' ноч.':h<1?Math.round(h*60)+' мин':num(h)+' ч';
+const up=s=>s?s[0].toUpperCase()+s.slice(1):'';
+const card=(x,cls='')=>{
+  const r=x.r,k=marks[r.id]?.s,nat=[4,5,14].includes(r.c),plain=st.time==='any'||r.c===14||st.tab==='list';
+  const stt=x.o[1]||(r.H&&(plain||!r.e&&!r.f)?r.H:nat?'':r.q===2?'По записи':'Часы уточнить'),dm=s=>+s.slice(8)+' '+MO[+s.slice(5,7)-1];
+  const date=r.i?(r.i===r.j?dm(r.i):dm(r.i)+' – '+dm(r.j)):'',url=/^https?:\/\//.test(r.S||'')?r.S:'';
+  const ct=/^https:\/\//.test(r.C||'')?`<a href="${E(r.C)}">${E(r.C.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''))}</a>`:E(r.C),ok=[r.K&1&&'место',r.K&2&&'часы',r.K&4&&'цена'].filter(Boolean).join(', ');
+  const map=r.M?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(decodeURIComponent(r.M))}">Карта</a>`:'',first=cls==='first';
+  return`<article class="card ${cls}" data-id="${E(r.id)}"><div class="num${r.B>=9?'':r.B>=8?' b':' c'}" role="img" aria-label="Классность ${num(r.B)} из 10">${num(r.B)}</div>
+<div class="body"><h3${first?' class="xl"':''}>${E(r.n)}</h3><p class="meta">${E(up(r.s))}. ${E(NAME[NODES[r.z]]||AREAS[r.a])}${r.z<0||r.c===14?'':', '+way(x.m)}</p>
+<p class="txt">${E(r.d)}</p>
+<p class="facts">${date||stt?`<b>${E(up([date,stt].filter(Boolean).join(', ')))}</b>. `:''}${E(up(String(r.p).replace(/; /g,', ')))}</p>
+<div class="more">${map}<details><summary>Подробнее</summary><div><p>${E(r.t)}</p>${r.x?`<p class="warn">${E(r.x)}</p>`:''}<dl><dt>Займёт</dt><dd>${E(dur(r.h))}</dd><dt>Бронь</dt><dd>${BOOKT[r.q]}</dd>${r.H?`<dt>Часы</dt><dd>${E(r.H)}</dd>`:''}<dt>Где</dt><dd>${E(r.w)}</dd>${r.C?`<dt>Контакт</dt><dd>${ct}</dd>`:''}<dt>Проверено</dt><dd>${ok||'источника нет, известно по памяти'}${url?`, <a href="${E(url)}">источник</a>`:''}</dd></dl>
+<div class="acts"><button class="chip" data-a="done" aria-pressed="${k==='done'}">Уже был</button><button class="chip" data-a="no" aria-pressed="${k==='no'}">Не моё</button></div></div></details></div></div>
+<button class="save" data-a="want" aria-pressed="${k==='want'}" aria-label="Сохранить: ${E(r.n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.6-6 4.6z"/></svg></button></article>`};
+
+const build=(id,a)=>{$(id).innerHTML=a.map(([v,t])=>`<button${id==='flags'?' class="chip"':''} data-v="${E(v)}">${E(t)}</button>`).join('')};
+const press=(id,f)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',f(b.dataset.v))};
+const fill=(id,a)=>{$(id).innerHTML=a.map(([v,t])=>`<option value="${E(v)}">${E(t)}</option>`).join('')};
+const days=()=>{today=iso(bali());fill('day',[...Array(17).keys()].map(n=>{const d=dayAt(n);return[n,n===0?'сегодня':n===1?'завтра':DA[dow(d)]+' '+d.getUTCDate()+'-го']}))};
+const size=()=>{for(const s of document.querySelectorAll('.ask select')){$('ruler').textContent=s.selectedOptions[0]?.text||'';s.style.width=$('ruler').offsetWidth+4+'px'}};
+const active=()=>[...FLAG.filter(f=>st[f[0]]).map(f=>[f[0],0,f[1]]),st.min&&['min',0,'Классность от '+st.min],st.price<4&&['price',4,'Цена: '+$('price').selectedOptions[0].text],st.q&&['q','','Слово: '+st.q]].filter(Boolean);
+const controls=()=>{
+  for(const k of SEL)$(k).value=k==='day'&&st.time==='now'?0:st[k];
+  press('dial',v=>v===st.time);press('cats',v=>+v===st.cat&&st.tab==='pick');press('flags',v=>!!st[v]);
+  $('scene').dataset.t=st.time==='any'||st.time==='now'?phase(mins()):st.time;
+  const a=active();$('fnum').textContent=a.length?'Фильтры: '+a.length:'Фильтры';
+  $('on').innerHTML=st.tab==='pick'?a.map(([k,v,t])=>`<button class="chip" data-k="${k}" data-v="${E(v)}" aria-label="Убрать: ${E(t)}">${E(t)} <span aria-hidden="true">×</span></button>`).join(''):'';
+  const n=Object.values(marks).filter(m=>m.s==='want').length;
+  $('blist').textContent='Мой список'+(n?' '+n:'');$('bpick').setAttribute('aria-pressed',st.tab==='pick');$('blist').setAttribute('aria-pressed',st.tab==='list');size();
+};
+const empty=n=>{
+  const far=WIDER[st.max];if(n&&(st.q||!far&&st.time==='any'))return'';
+  return`<div class="none"><p>${n?'Мало вариантов?':st.q?'По этому слову ничего нет. Попробуйте другое слово или название латиницей.':st.time==='now'?'Прямо сейчас под этот выбор ничего не открыто.':'Под этот выбор ничего нет.'}</p>${st.q?'':`<div class="acts">${far?`<button class="chip" data-fix="max">Искать ${far===999?'по всему острову':MAX.find(x=>x[0]===far)[1]}</button>`:''}${st.time!=='any'?'<button class="chip" data-fix="time">Показать в любое время</button>':''}</div>`}</div>`};
+const draw=()=>{
+  if(!R.length)return;
+  const L=$('list'),opened=new Set([...L.querySelectorAll('details[open]')].map(d=>d.closest('.card').dataset.id));
+  if(st.tab==='list'){
+    const g=s=>Object.entries(marks).filter(([i,m])=>m.s===s&&by[i]).map(([i])=>({r:by[i],m:Math.max(0,road(by[i],when())),o:[0,'']})).sort((a,b)=>b.r.B-a.r.B);
+    const a=g('want'),b=g('done'),c=g('no');
+    $('say').textContent=!a.length&&!b.length?'':db?'Список виден и в чате с Claude. Напишите там: «составь день из моего списка».':'Список хранится в этом браузере.';
+    L.innerHTML=(a.length?'<h2>Хочу</h2>'+a.map(x=>card(x)).join(''):'<div class="none"><h2>Список пока пуст</h2><p>Нажмите закладку справа от названия, и вариант появится здесь.</p></div>')+(b.length?'<h2>Уже был</h2>'+b.map(x=>card(x)).join(''):'')+(c.length?'<h2>Не моё</h2>'+c.map(x=>card(x)).join(''):'');
+    $('next').hidden=true;
+  }else{
+    res=find();const t=at(when(),0),i=t.iso,sea=st.cat===4&&TIDE[i],n=res.length;
+    $('say').innerHTML=`<span class="sr">Подходит вариантов: ${n}.</span>`+E(st.q?`Нашлось ${n} по слову «${st.q}»`:[st.time==='set'&&SUN[i]&&'Закат в '+SUN[i][1],st.time==='dawn'&&SUN[i]&&'Рассвет в '+SUN[i][0],sea&&`Прилив ${sea[0]}, отлив ${sea[1]}`,(st.time!=='any'||st.day)&&HOL[i]&&HOL[i][0]].filter(Boolean).join('. '));
+    const h=lucky&&res.find(x=>x.r.id===lucky),rest=res.filter(x=>x!==h);let tier=null,html=h?`<section class="lucky"><h2>Выпало вам</h2>${card(h)}<div class="acts"><button class="chip" data-again>Ещё раз</button><button class="chip" data-close>Убрать</button></div></section>`:'';
+    rest.slice(0,shown).forEach((x,k)=>{const q=TIER.find(y=>x.r.B>=y[0]);if(q!==tier&&!st.q){tier=q;html+=`<h2>${q[1]} <small>${q[2]}</small></h2>`}html+=card(x,!k&&!h&&!st.q?'first':'')});
+    L.innerHTML=html+(n<6?empty(n):'');
+    $('next').hidden=rest.length<=shown;$('bpick').textContent='Варианты '+n;
+  }
+  for(const c of L.querySelectorAll('.card'))if(opened.has(c.dataset.id))c.querySelector('details').open=true;
+};
+const go=p=>{Object.assign(st,p);if(!('tab'in p))st.tab='pick';shown=20;lucky=null;ls.set('bali-2',{from:st.from,mode:st.mode,price:st.price});controls();draw()};
+const toTop=()=>scrollTo({top:$('top').getBoundingClientRect().top+scrollY,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const tick=()=>{
+  const d=bali(),i=iso(d),s=SUN[i];$('now').textContent=`Сейчас ${hm(mins())}, ${DS[dow(d)]} ${d.getUTCDate()} ${MO[d.getUTCMonth()]}${s?`, закат в ${s[1]}`:''}`;
+  if(i!==today){days();controls();draw()}else if(st.time==='any'||st.time==='now')$('scene').dataset.t=phase(mins())};
+const roll=()=>{
+  if(st.tab!=='pick')go({tab:'pick'});
+  const p=res.slice(0,24).filter(x=>x.r.id!==lucky);if(!p.length)return;
+  const pool=p.flatMap(x=>Array(Math.max(1,Math.round((x.r.B-5)*2))).fill(x));lucky=pool[Math.random()*pool.length|0].r.id;draw();toTop();
+  const t=document.querySelector('.lucky h3'),name=t.textContent;if(p.length<4||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  let n=0;const id=setInterval(()=>{if(++n>9||!t.isConnected){t.textContent=name;clearInterval(id)}else t.textContent=p[Math.random()*p.length|0].r.n},70)};
+
+/* отметки: одна запись за раз на вариант; нажатия до подключения хранилища не теряются */
+const line={},early=new Set();
+const save=(id,m,was)=>line[id]=(line[id]||Promise.resolve()).then(()=>m?db.doc('marks/'+id).set(m):db.doc('marks/'+id).delete()).catch(()=>{
+  marks={...marks};if(was)marks[id]=was;else delete marks[id];controls();draw();$('say').textContent='Отметка не сохранилась. Проверьте связь и нажмите ещё раз.'});
+const mark=(id,s)=>{
+  const was=marks[id];marks={...marks};if(was?.s===s)delete marks[id];else marks[id]={s,n:by[id].n,t:Date.now()};
+  ls.set('bali-marks',marks);controls();draw();
+  if(db)save(id,marks[id],was);else early.add(id)};
+
+const load=async()=>{
+  try{
+    const r=await fetch('base.json');if(!r.ok)throw 0;const rd=r.body.getReader(),p=[];let n=0;
+    for(;;){const{done,value}=await rd.read();if(done)break;p.push(value);n+=value.length;$('say').textContent=`Загружаю базу: ${n/1024|0} КБ`}
+    R=JSON.parse(await new Blob(p).text());for(const x of R)by[x.id]=x;draw();
+  }catch{$('say').textContent='База не загрузилась. Обновите страницу.'}};
+const start=saved=>{
+  const o=(saved?.v===2&&saved.st)||ls.get('bali-2')||{};for(const k in BASE)if(typeof o[k]===typeof BASE[k])st[k]=o[k];
+  if(!NAME[st.from])st.from=BASE.from;
+  fill('from',FROM);fill('who',WHO);fill('time',TIME);fill('max',MAX);days();
+  build('dial',DIAL);build('cats',CAT);build('flags',FLAG);build('pre',PRE.map(([t],i)=>[i,t]));
+  $('q').value=st.q;marks=ls.get('bali-marks')||{};controls();tick();setInterval(tick,20000);
+  document.fonts?.ready.then(size);addEventListener('resize',size);
+  const on=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(b.dataset.v,b)});
+  for(const k of SEL)$(k).addEventListener('change',e=>{const v=typeof BASE[k]==='number'?+e.target.value:e.target.value,p={[k]:v};if(k==='day'&&v&&st.time==='now')p.time='any';if(k==='time'&&v==='now')p.day=0;go(p)});
+  on('dial',v=>go({time:st.time===v?'any':v}));on('cats',(v,b)=>{go({cat:+v});b.scrollIntoView({block:'nearest',inline:'center'})});on('flags',v=>go({[v]:st[v]?0:1}));
+  on('pre',v=>{$('q').value='';go({...BASE,from:st.from,mode:st.mode,...PRE[v][1]});toTop()});
+  on('on',(v,b)=>{const k=b.dataset.k;if(k==='q')$('q').value='';go({[k]:k==='q'?'':+v})});
+  $('fbtn').addEventListener('click',()=>{const h=$('panel').hidden;$('panel').hidden=!h;$('fbtn').setAttribute('aria-expanded',h);if(h)toTop()});
+  const tabs=$('cats'),arr=()=>{$('arr').hidden=tabs.scrollWidth<=tabs.clientWidth+4;$('arr').textContent=tabs.scrollLeft+tabs.clientWidth>=tabs.scrollWidth-4?'‹':'›'};
+  $('arr').addEventListener('click',()=>tabs.scrollTo({left:$('arr').textContent==='‹'?0:tabs.scrollLeft+tabs.clientWidth*.8,behavior:'smooth'}));
+  tabs.addEventListener('scroll',arr);addEventListener('resize',arr);document.fonts?.ready.then(arr);arr();
+  tabs.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&tabs.scrollWidth>tabs.clientWidth){tabs.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+  let tm;$('q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>go({q:e.target.value.trim()}),180)});
+  $('reset').addEventListener('click',()=>{$('q').value='';go({...BASE,from:st.from})});
+  $('next').addEventListener('click',()=>{shown+=20;draw()});
+  $('bpick').addEventListener('click',()=>{go({tab:'pick'});toTop()});$('blist').addEventListener('click',()=>{go({tab:'list'});toTop()});$('roll').addEventListener('click',roll);
+  $('list').addEventListener('click',e=>{
+    const b=e.target.closest('[data-a]'),f=e.target.closest('[data-fix]');
+    if(b)mark(b.closest('.card').dataset.id,b.dataset.a);else if(f)go(f.dataset.fix==='max'?{max:WIDER[st.max]}:{time:'any'});
+    else if(e.target.closest('[data-again]'))roll();else if(e.target.closest('[data-close]')){lucky=null;draw()}});
+  load();
+  Promise.resolve(window.claude?.use?.('db')).then(d=>{if(!d)return;d.collection('marks').onSnapshot(s=>{
+    const now={};for(const x of s.docs)now[x.id]={...x.data()};
+    for(const id of early)if(marks[id])now[id]=marks[id];else delete now[id];
+    db=d;marks=now;ls.set('bali-marks',marks);
+    for(const id of early)save(id,marks[id]);early.clear();
+    controls();draw()},()=>{db=null})}).catch(()=>{});
+};
+window.claude?.hot?.snapshot?.(()=>({v:2,st}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
