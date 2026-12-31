@@ -4,7 +4,7 @@
 
 ## Как открыть
 
-Сайт: https://aksenovyuri2.github.io/bali-trip/
+Сайт: https://aksenovyuri2.github.io/chto-delat-na-bali/
 
 Он собирается из ветки `main` и после каждого изменения сам обновляется через пару минут.
 
